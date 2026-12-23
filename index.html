@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -49,6 +48,7 @@
 
     .a4-page td[data-cell] {
       text-align: center;
+      vertical-align: middle;
     }
 
     .a4-page th {
@@ -149,7 +149,7 @@
     <!-- Quick Info Bar -->
     <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div>
-        <strong>शिक्षक निर्देश:</strong> नीचे फ़ॉर्म भरें, सभी विवरण अपने आप A4 प्रिंट प्रीव्यू में अपडेट हो जाएंगे। खाली बॉक्स में अपने आप <strong>"-"</strong> आ जाएगा।
+        <strong>शिक्षक निर्देश:</strong> नीचे फ़ॉर्म भरें, सभी विवरण अपने आप A4 प्रिंट प्रीव्यू में अपडेट हो जाएंगे। खाली बॉक्स में अपने आप <strong>"-"</strong> बीच में आ जाएगा।
       </div>
       <div class="flex flex-wrap gap-1.5">
         <button type="button" data-preset="bpsc" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">BPSC Teacher</button>
@@ -592,32 +592,32 @@
             <tr>
               <td style="text-align: center;">(a)(i)</td>
               <td>Loans from Banks</td>
-              <td data-out="loan_bank_name">-</td>
-              <td data-out="loan_bank_amt">-</td>
+              <td style="text-align: center;" data-out="loan_bank_name">-</td>
+              <td style="text-align: center;" data-out="loan_bank_amt">-</td>
             </tr>
             <tr>
               <td style="text-align: center;">(a)(ii)</td>
               <td>Loans from financial institutions</td>
-              <td>-</td>
-              <td>-</td>
+              <td style="text-align: center;">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
             <tr>
               <td style="text-align: center;">(a)(iii)</td>
               <td><strong>Government Dues:</strong><br>(a) dues to departments dealing with government accommodation</td>
-              <td>-</td>
-              <td>-</td>
+              <td style="text-align: center;">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
             <tr>
               <td></td>
               <td>(b) dues to departments dealing with supply of water</td>
-              <td>-</td>
-              <td>-</td>
+              <td style="text-align: center;">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
             <tr>
               <td></td>
               <td>(c) dues to departments dealing with supply of electricity</td>
-              <td>-</td>
-              <td>-</td>
+              <td style="text-align: center;">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
           </tbody>
         </table>
@@ -639,44 +639,44 @@
             <tr>
               <td style="width: 8%;"></td>
               <td style="width: 44%;">(d) dues to departments dealing with telephones</td>
-              <td style="width: 28%;">-</td>
-              <td style="width: 20%;">-</td>
+              <td style="width: 28%; text-align: center;">-</td>
+              <td style="width: 20%; text-align: center;">-</td>
             </tr>
             <tr>
               <td></td>
               <td>(e) dues to departments dealing with government transport (including aircraft and helicopters)</td>
-              <td>-</td>
-              <td>-</td>
+              <td style="text-align: center;">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
             <tr>
               <td></td>
               <td>(f) Other dues, if any</td>
-              <td>-</td>
-              <td>-</td>
+              <td style="text-align: center;">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
             <tr>
               <td style="text-align: center;">(b)(i)</td>
               <td>Income Tax including surcharge [Also indicate the assessment year upto which Income Tax Return filed. Give also Permanent Account Number (PAN)]</td>
               <td>FY: <span data-out="fy">2025-2026</span><br>AY: <span data-out="ay">2026-2027</span><br>PAN: <strong data-out="pan">-</strong></td>
-              <td data-out="it_amt">RS 0/-</td>
+              <td style="text-align: center;" data-out="it_amt">RS 0/-</td>
             </tr>
             <tr>
               <td style="text-align: center;">(b)(ii)</td>
               <td>Wealth Tax [Also indicate the assessment year upto which Wealth Tax return filed.]</td>
-              <td data-out="other_tax">-</td>
-              <td>-</td>
+              <td style="text-align: center;" data-out="other_tax">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
             <tr>
               <td style="text-align: center;">(b)(iii)</td>
               <td>Sales Tax [Only in case of proprietary business]</td>
-              <td>-</td>
-              <td>-</td>
+              <td style="text-align: center;">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
             <tr>
               <td style="text-align: center;">(b)(iv)</td>
               <td>Property Tax</td>
-              <td>-</td>
-              <td>-</td>
+              <td style="text-align: center;">-</td>
+              <td style="text-align: center;">-</td>
             </tr>
           </tbody>
         </table>
