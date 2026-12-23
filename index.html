@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Declaration of Assets and Liabilities — Bihar Govt. Format</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Official A4 Paper Styling */
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 12mm 14mm;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11pt;
+      line-height: 1.35;
+      color: #000000;
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .a4-page table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+    }
+
+    .a4-page th,
+    .a4-page td {
+      border: 1px solid #000000;
+      padding: 4px 5px;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    .a4-page td[data-cell] {
+      text-align: center;
+    }
+
+    .a4-page th {
+      font-weight: bold;
+      text-align: center;
+      background-color: #f8fafc;
+    }
+
+    .inline-fill {
+      display: inline-block;
+      min-width: 60px;
+      border-bottom: 1px dotted #000;
+      padding: 0 4px;
+      font-weight: bold;
+    }
+
+    .preview-wrapper {
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+
+    /* Print Rules: Only 3 exact A4 pages */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .preview-wrapper {
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .a4-page {
+        width: 210mm !important;
+        min-height: 296mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        padding: 12mm 14mm !important;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">BR</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Assets &amp; Liability Form — Bihar Teachers</h1>
+          <p class="text-[11px] text-slate-500">
+            Powered by <span class="font-semibold text-emerald-700">DEO Office WhatsApp Channel</span> by <span class="font-semibold text-slate-700">Satya Prakash</span>
+            <span id="saveStatus" class="font-medium text-emerald-600 ml-1">• Auto-saved</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-green-600 text-white hover:bg-green-700 transition shadow-sm">
+          WhatsApp चैनल से जुड़ें
+        </a>
+        <button id="btnFillDash" type="button"
+                class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition">
+          Fill Empty "-"
+        </button>
+        <button id="btnReset" type="button"
+                class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition">
+          Reset
+        </button>
+        <button id="btnPrint" type="button"
+                class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Form Container (Mobile Friendly, Above Preview) -->
+  <main class="no-print max-w-5xl w-full mx-auto px-3 py-5 space-y-5">
+
+    <!-- Quick Info Bar -->
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <strong>शिक्षक निर्देश:</strong> नीचे फ़ॉर्म भरें, सभी विवरण अपने आप A4 प्रिंट प्रीव्यू में अपडेट हो जाएंगे। खाली बॉक्स में अपने आप <strong>"-"</strong> आ जाएगा।
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-preset="bpsc" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">BPSC Teacher</button>
+        <button type="button" data-preset="exclusive" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">Vishisht Shikshak</button>
+        <button type="button" data-preset="head" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">Head Teacher</button>
+      </div>
+    </div>
+
+    <!-- Section 1: User & Registration Data -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="border-b border-slate-100 pb-2">
+        <h2 class="text-sm sm:text-base font-bold text-slate-900">1. User &amp; Registration Data</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">1. User Name (Full Name) *</label>
+          <input type="text" data-bind="name" placeholder="e.g. SATYAM" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none uppercase" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">2. Mobile No. (e-Shikshakosh)</label>
+          <input type="tel" data-bind="mobile" maxlength="10" placeholder="10-digit mobile no." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">3. School UDISE Code</label>
+          <div class="flex gap-1.5">
+            <input type="text" id="udiseInput" data-bind="udise" maxlength="11" placeholder="11-digit UDISE" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+            <button type="button" id="btnSearchUdiseWeb" class="shrink-0 px-2.5 py-2 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-900 transition">UDISE+</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">4. School Name</label>
+          <input type="text" id="schoolInput" data-bind="school" placeholder="e.g. NPS MANIKAULI KOTHI" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">5. Block</label>
+          <input type="text" id="blockInput" data-bind="block" placeholder="e.g. Singhwara" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">6. District</label>
+          <input type="text" id="districtInput" data-bind="district" placeholder="e.g. Darbhanga" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">7. PAN No.</label>
+          <input type="text" data-bind="pan" maxlength="10" placeholder="e.g. ABCDE1234F" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: General Form Details -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="border-b border-slate-100 pb-2">
+        <h2 class="text-sm sm:text-base font-bold text-slate-900">2. Form Details Data (General)</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Declaration Year *</label>
+          <input type="text" data-bind="year" placeholder="2026" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">1. PRAN / GPF No. *</label>
+          <input type="text" data-bind="pran" placeholder="PRAN or GPF Number" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">2. Designation *</label>
+          <input type="text" data-bind="designation" placeholder="e.g. School Teacher (1-5)" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">3. Class / Group *</label>
+          <select data-bind="group" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="">Select Option</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C" selected>C</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">4. Date of Birth (DD/MM/YYYY) *</label>
+          <input type="text" data-bind="dob" placeholder="DD/MM/YYYY" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">5. Relative Name (Father/Husband) *</label>
+          <input type="text" data-bind="relativeName" placeholder="Father / Husband Name" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">6. Relation With *</label>
+          <select data-bind="relation" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="son of">son of</option>
+            <option value="daughter of">daughter of</option>
+            <option value="wife of">wife of</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">7. Gender *</label>
+          <select data-bind="gender" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="M">M</option>
+            <option value="F">F</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">8. Cadre *</label>
+          <input type="text" data-bind="cadre" placeholder="e.g. Bihar State School Teachers Cadre" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">9. Service Name</label>
+          <input type="text" data-bind="service" placeholder="e.g. Bihar State School Teachers" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">10. Department</label>
+          <input type="text" data-bind="department" value="EDUCATION DEPARTMENT, GOVT. OF BIHAR" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">11. Place</label>
+          <input type="text" data-bind="place" placeholder="e.g. Darbhanga" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">12. Date *</label>
+          <input type="text" data-bind="date" value="31-12-2026" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">13. Home District *</label>
+          <input type="text" data-bind="homeDistrict" placeholder="e.g. Darbhanga" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Assets & Liabilities Tabs -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="border-b border-slate-100 pb-2 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold text-slate-900">3. Form Details Data (Assets &amp; Liabilities)</h2>
+        <div class="flex flex-wrap gap-1">
+          <button type="button" data-tab="self" class="person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white">Self</button>
+          <button type="button" data-tab="spouse" class="person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Spouse</button>
+          <button type="button" data-tab="dep1" class="person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Dep-1</button>
+          <button type="button" data-tab="dep2" class="person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Dep-2</button>
+          <button type="button" data-tab="dep3" class="person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Dep-3</button>
+        </div>
+      </div>
+
+      <!-- Optional Name for Spouse/Dependant -->
+      <div id="personNameRow" class="hidden">
+        <label id="personNameLabel" class="block text-xs font-semibold text-slate-700 mb-1">Spouse Name</label>
+        <input type="text" id="personNameInput" placeholder="Enter Name (optional)" class="w-full sm:w-1/2 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+      </div>
+
+      <!-- A. Movable Assets -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">A. Details of Movable Assets (<span id="activePersonLabel">Self</span>)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(i) Cash in hand</label>
+            <input type="text" data-asset="mov_cash" placeholder="RS 0/-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(ii) Deposits in Banks / NBFCs</label>
+            <input type="text" data-asset="mov_bank" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(iii) Bonds, Debentures &amp; Shares</label>
+            <input type="text" data-asset="mov_bonds" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(iv) NSS, Postal Savings, LIC Policies</label>
+            <input type="text" data-asset="mov_other_fin" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(v) Motor Vehicles (make, etc.)</label>
+            <input type="text" data-asset="mov_vehicle" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(vi) Jewellery (weight &amp; value)</label>
+            <input type="text" data-asset="mov_jewellery" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">(vii) Other assets (claims / interests)</label>
+            <input type="text" data-asset="mov_other" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Immovable Assets -->
+      <div class="space-y-3 pt-2 border-t border-slate-100">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">B. Details of Immovable Assets (<span id="activePersonLabel2">Self</span>)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(i) Agricultural Land</label>
+            <input type="text" data-asset="imm_agri" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(ii) Non-Agricultural Land</label>
+            <input type="text" data-asset="imm_nonagri" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(iii) Buildings (Commercial/Residential)</label>
+            <input type="text" data-asset="imm_building" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">(iv) Houses / Apartments</label>
+     
