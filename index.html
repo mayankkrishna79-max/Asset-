@@ -347,4 +347,762 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">(iv) Houses / Apartments</label>
-     
+            <input type="text" data-asset="imm_house" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">(v) Others (interest in property)</label>
+            <input type="text" data-asset="imm_other" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Liabilities & Taxes -->
+      <div class="space-y-3 pt-2 border-t border-slate-100">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">Liabilities &amp; Income Tax Details</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Bank Loans (Name/Addr)</label>
+            <input type="text" data-bind="loan_bank_name" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Bank Loans (Amount)</label>
+            <input type="text" data-bind="loan_bank_amt" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Financial Year (ITR)</label>
+            <input type="text" data-bind="fy" value="2025-2026" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Assessment Year (ITR)</label>
+            <input type="text" data-bind="ay" value="2026-2027" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Income Tax Amount</label>
+            <input type="text" data-bind="it_amt" value="RS 0/-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Wealth Tax / Sales / Property Tax</label>
+            <input type="text" data-bind="other_tax" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="text-center pt-2">
+      <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">▼ Live 3-Page A4 Print Preview Below ▼</p>
+    </div>
+  </main>
+
+  <!-- Live 3-Page A4 Preview -->
+  <div class="preview-wrapper">
+
+    <!-- PAGE 1 -->
+    <div class="a4-page" id="page1">
+      <div>
+        <div style="text-align: center; margin-bottom: 12px;">
+          <div style="font-size: 14pt; font-weight: bold; text-decoration: underline;">Declaration of Assets and Liabilities</div>
+          <div style="font-size: 11pt; margin-top: 4px;">Year <span class="inline-fill" data-out="year">2026</span></div>
+        </div>
+
+        <p style="text-align: justify; line-height: 1.7; margin-bottom: 12px;">
+          I, <span class="inline-fill" style="min-width: 140px;" data-out="name">-</span>,
+          <span data-out="relation">son of</span> <span class="inline-fill" style="min-width: 140px;" data-out="relativeName">-</span>,
+          aged about <span class="inline-fill" style="min-width: 40px;" data-out="age">-</span> years,
+          belonging to <span class="inline-fill" style="min-width: 160px;" data-out="service">-</span> service
+          and presently working as <span class="inline-fill" style="min-width: 240px;" data-out="workingAs">-</span>
+          give herein below the details of the assets (immovable, movable, bank balance, etc.) of myself, my spouse and dependants*:
+        </p>
+
+        <div style="font-weight: bold; margin-bottom: 4px;">A. Details of movable assets</div>
+        <div style="font-size: 9.5pt; font-style: italic; margin-bottom: 6px;">(Assets in joint name indicating the extent of joint ownership will also have to be given)</div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 6%;">Sr. No.</th>
+              <th style="width: 29%;">Description</th>
+              <th style="width: 13%;">Self</th>
+              <th style="width: 13%;">Spouse<br><span data-out="spouseHeader" style="font-weight: normal; font-size: 8.5pt;">Name(s)</span></th>
+              <th style="width: 13%;">Dependant-1<br><span data-out="dep1Header" style="font-weight: normal; font-size: 8.5pt;">Name</span></th>
+              <th style="width: 13%;">Dependant-2<br><span data-out="dep2Header" style="font-weight: normal; font-size: 8.5pt;">Name</span></th>
+              <th style="width: 13%;">Dependant-3<br><span data-out="dep3Header" style="font-weight: normal; font-size: 8.5pt;">Etc. Name</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align: center;">(i)</td>
+              <td>Cash</td>
+              <td data-cell="self.mov_cash">-</td>
+              <td data-cell="spouse.mov_cash">-</td>
+              <td data-cell="dep1.mov_cash">-</td>
+              <td data-cell="dep2.mov_cash">-</td>
+              <td data-cell="dep3.mov_cash">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(ii)</td>
+              <td>Deposits in Banks, Financial Institutions and Non-Banking Financial Companies</td>
+              <td data-cell="self.mov_bank">-</td>
+              <td data-cell="spouse.mov_bank">-</td>
+              <td data-cell="dep1.mov_bank">-</td>
+              <td data-cell="dep2.mov_bank">-</td>
+              <td data-cell="dep3.mov_bank">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(iii)</td>
+              <td>Bonds, Debentures and Shares in companies</td>
+              <td data-cell="self.mov_bonds">-</td>
+              <td data-cell="spouse.mov_bonds">-</td>
+              <td data-cell="dep1.mov_bonds">-</td>
+              <td data-cell="dep2.mov_bonds">-</td>
+              <td data-cell="dep3.mov_bonds">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(iv)</td>
+              <td>Other financial institutions, NSS, Postal Savings, LIC Policies, etc.</td>
+              <td data-cell="self.mov_other_fin">-</td>
+              <td data-cell="spouse.mov_other_fin">-</td>
+              <td data-cell="dep1.mov_other_fin">-</td>
+              <td data-cell="dep2.mov_other_fin">-</td>
+              <td data-cell="dep3.mov_other_fin">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(v)</td>
+              <td>Motor Vehicles (details of make, etc.)</td>
+              <td data-cell="self.mov_vehicle">-</td>
+              <td data-cell="spouse.mov_vehicle">-</td>
+              <td data-cell="dep1.mov_vehicle">-</td>
+              <td data-cell="dep2.mov_vehicle">-</td>
+              <td data-cell="dep3.mov_vehicle">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(vi)</td>
+              <td>Jewellery (give details of weight and value)</td>
+              <td data-cell="self.mov_jewellery">-</td>
+              <td data-cell="spouse.mov_jewellery">-</td>
+              <td data-cell="dep1.mov_jewellery">-</td>
+              <td data-cell="dep2.mov_jewellery">-</td>
+              <td data-cell="dep3.mov_jewellery">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(vii)</td>
+              <td>Other assets, such as values of claims / interests</td>
+              <td data-cell="self.mov_other">-</td>
+              <td data-cell="spouse.mov_other">-</td>
+              <td data-cell="dep1.mov_other">-</td>
+              <td data-cell="dep2.mov_other">-</td>
+              <td data-cell="dep3.mov_other">-</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="font-size: 9pt; margin-top: 10px; line-height: 1.4;">
+          <p style="margin-bottom: 4px;"><strong>Note:</strong> Value of Bonds / shares / Debentures as per the latest market value in Stock Exchange in respect of listed companies and as per books in the case of non listed companies should be given.</p>
+          <p><strong>*</strong> Dependant here means a person substantially dependent on the income of the employee.</p>
+        </div>
+      </div>
+
+      <div style="text-align: right; margin-top: 24px; padding-top: 10px;">
+        <div style="display: inline-block; text-align: center; min-width: 180px;">
+          <div style="border-bottom: 1px solid #000; height: 24px;"></div>
+          <div style="font-size: 10pt; font-weight: bold; margin-top: 4px;">Signature of Employee</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="a4-page" id="page2">
+      <div>
+        <div style="font-weight: bold; margin-bottom: 4px;">B. Details of Immovable assets</div>
+        <div style="font-size: 9.5pt; font-style: italic; margin-bottom: 6px;">[Note: Properties in joint ownership indicating the extent of joint ownership will also have to be indicated]</div>
+
+        <table style="margin-bottom: 16px;">
+          <thead>
+            <tr>
+              <th style="width: 6%;">Sr. No.</th>
+              <th style="width: 29%;">Description</th>
+              <th style="width: 13%;">Self</th>
+              <th style="width: 13%;">Spouse<br><span data-out="spouseHeader" style="font-weight: normal; font-size: 8.5pt;">Name(s)</span></th>
+              <th style="width: 13%;">Dependant-1<br><span data-out="dep1Header" style="font-weight: normal; font-size: 8.5pt;">Name</span></th>
+              <th style="width: 13%;">Dependant-2<br><span data-out="dep2Header" style="font-weight: normal; font-size: 8.5pt;">Name</span></th>
+              <th style="width: 13%;">Dependant-3<br><span data-out="dep3Header" style="font-weight: normal; font-size: 8.5pt;">Etc. Name</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align: center;">(i)</td>
+              <td>Agricultural Land — Location(s), Survey number(s), Extent (Total measurement), Current market value</td>
+              <td data-cell="self.imm_agri">-</td>
+              <td data-cell="spouse.imm_agri">-</td>
+              <td data-cell="dep1.imm_agri">-</td>
+              <td data-cell="dep2.imm_agri">-</td>
+              <td data-cell="dep3.imm_agri">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(ii)</td>
+              <td>Non-Agricultural Land — Location(s), Survey number(s), Extent, Current market value</td>
+              <td data-cell="self.imm_nonagri">-</td>
+              <td data-cell="spouse.imm_nonagri">-</td>
+              <td data-cell="dep1.imm_nonagri">-</td>
+              <td data-cell="dep2.imm_nonagri">-</td>
+              <td data-cell="dep3.imm_nonagri">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(iii)</td>
+              <td>Buildings (Commercial and residential) — Location(s), Survey/door no., Extent, Current market value</td>
+              <td data-cell="self.imm_building">-</td>
+              <td data-cell="spouse.imm_building">-</td>
+              <td data-cell="dep1.imm_building">-</td>
+              <td data-cell="dep2.imm_building">-</td>
+              <td data-cell="dep3.imm_building">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(iv)</td>
+              <td>Houses / Apartments, etc. — Location(s), Survey/door no., Extent, Current market value</td>
+              <td data-cell="self.imm_house">-</td>
+              <td data-cell="spouse.imm_house">-</td>
+              <td data-cell="dep1.imm_house">-</td>
+              <td data-cell="dep2.imm_house">-</td>
+              <td data-cell="dep3.imm_house">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(v)</td>
+              <td>Others (such as interest in property)</td>
+              <td data-cell="self.imm_other">-</td>
+              <td data-cell="spouse.imm_other">-</td>
+              <td data-cell="dep1.imm_other">-</td>
+              <td data-cell="dep2.imm_other">-</td>
+              <td data-cell="dep3.imm_other">-</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="font-weight: bold; margin-bottom: 4px;">(2) I give herein below the details of my liabilities / overdues to public financial institutions and government dues:-</div>
+        <div style="font-size: 9.5pt; font-style: italic; margin-bottom: 6px;">[Note: Please give separate details for each item]</div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 8%;">Sr. No.</th>
+              <th style="width: 44%;">Description</th>
+              <th style="width: 28%;">Name &amp; address of Bank / Financial Institution(s) / Department(s)</th>
+              <th style="width: 20%;">Amount outstanding as on <span data-out="date">31-12-2026</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align: center;">(a)(i)</td>
+              <td>Loans from Banks</td>
+              <td data-out="loan_bank_name">-</td>
+              <td data-out="loan_bank_amt">-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(a)(ii)</td>
+              <td>Loans from financial institutions</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(a)(iii)</td>
+              <td><strong>Government Dues:</strong><br>(a) dues to departments dealing with government accommodation</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>(b) dues to departments dealing with supply of water</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>(c) dues to departments dealing with supply of electricity</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="text-align: right; margin-top: 24px; padding-top: 10px;">
+        <div style="display: inline-block; text-align: center; min-width: 180px;">
+          <div style="border-bottom: 1px solid #000; height: 24px;"></div>
+          <div style="font-size: 10pt; font-weight: bold; margin-top: 4px;">Signature of Employee</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="a4-page" id="page3">
+      <div>
+        <table style="margin-bottom: 18px;">
+          <tbody>
+            <tr>
+              <td style="width: 8%;"></td>
+              <td style="width: 44%;">(d) dues to departments dealing with telephones</td>
+              <td style="width: 28%;">-</td>
+              <td style="width: 20%;">-</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>(e) dues to departments dealing with government transport (including aircraft and helicopters)</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>(f) Other dues, if any</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(b)(i)</td>
+              <td>Income Tax including surcharge [Also indicate the assessment year upto which Income Tax Return filed. Give also Permanent Account Number (PAN)]</td>
+              <td>FY: <span data-out="fy">2025-2026</span><br>AY: <span data-out="ay">2026-2027</span><br>PAN: <strong data-out="pan">-</strong></td>
+              <td data-out="it_amt">RS 0/-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(b)(ii)</td>
+              <td>Wealth Tax [Also indicate the assessment year upto which Wealth Tax return filed.]</td>
+              <td data-out="other_tax">-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(b)(iii)</td>
+              <td>Sales Tax [Only in case of proprietary business]</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">(b)(iv)</td>
+              <td>Property Tax</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="font-weight: bold; font-size: 11.5pt; margin-bottom: 8px; text-decoration: underline;">C. Personal Detail</div>
+        <table style="margin-bottom: 22px;">
+          <tbody>
+            <tr>
+              <td style="width: 35%; font-weight: bold;">GPF/CPF/PRAN No.</td>
+              <td style="width: 5%; text-align: center;">:-</td>
+              <td style="width: 60%; font-weight: bold;" data-out="pran">-</td>
+            </tr>
+            <tr>
+              <td style="font-weight: bold;">Gender (M/F)</td>
+              <td style="text-align: center;">:-</td>
+              <td data-out="gender">M</td>
+            </tr>
+            <tr>
+              <td style="font-weight: bold;">Date of Birth (DD/MM/YYYY)</td>
+              <td style="text-align: center;">:-</td>
+              <td data-out="dob">-</td>
+            </tr>
+            <tr>
+              <td style="font-weight: bold;">Class/Group (A/B/C)</td>
+              <td style="text-align: center;">:-</td>
+              <td data-out="group">C</td>
+            </tr>
+            <tr>
+              <td style="font-weight: bold;">Cadre</td>
+              <td style="text-align: center;">:-</td>
+              <td data-out="cadre">-</td>
+            </tr>
+            <tr>
+              <td style="font-weight: bold;">Home District</td>
+              <td style="text-align: center;">:-</td>
+              <td data-out="homeDistrict">-</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="font-size: 11pt; margin-bottom: 28px;">
+          I hereby declare that the above details are true to the best of my knowledge and belief.
+        </p>
+
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px;">
+          <div style="line-height: 1.8;">
+            <div><strong>Place:</strong> <span data-out="place">-</span></div>
+            <div><strong>Date:</strong> <span data-out="date">31-12-2026</span></div>
+          </div>
+          <div style="line-height: 1.6; min-width: 260px;">
+            <div style="margin-bottom: 28px;"><strong>Signature:</strong> ________________________</div>
+            <div><strong>Name of Employee:</strong> <span data-out="name">-</span></div>
+            <div><strong>Designation:</strong> <span data-out="designation">-</span></div>
+            <div><strong>Department:</strong> <span data-out="department">EDUCATION DEPARTMENT, GOVT. OF BIHAR</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 9pt; border-top: 1px solid #000; padding-top: 6px; margin-top: 20px;">
+        <strong>Note:</strong> Please sign each page of the declaration. Asset declaration form must be in A4 size white paper with computer typed (single side) in prescribed format.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+  <!-- One-Time Mandatory WhatsApp Channel Popup -->
+  <div id="waModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4 border border-slate-200">
+      <div class="w-12 h-12 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+        </svg>
+      </div>
+      <div class="space-y-1">
+        <h2 class="text-base font-bold text-slate-900">DEO Office WhatsApp चैनल से जुड़ें</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          फ़ॉर्म भरने से पहले एक बार हमारे आधिकारिक WhatsApp चैनल से जुड़ें। जुड़ने के बाद यह संदेश दोबारा नहीं दिखेगा।
+        </p>
+      </div>
+      <a id="waJoinBtn"
+         href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="block w-full py-2.5 px-4 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-semibold shadow-md transition">
+        WhatsApp चैनल से जुड़ें
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'bihar_asset_teacher_clean_v1';
+      const UDISE_DB_KEY = 'bihar_udise_db_v1';
+      let activeTab = 'self';
+
+      const BUILTIN_SCHOOLS = {
+        '10130305605': {
+          school: 'NPS MANIKAULI KOTHI',
+          block: 'Singhwara',
+          district: 'Darbhanga'
+        }
+      };
+
+      const emptyPerson = (cash = '-') => ({
+        name: '',
+        mov_cash: cash,
+        mov_bank: '-',
+        mov_bonds: '-',
+        mov_other_fin: '-',
+        mov_vehicle: '-',
+        mov_jewellery: '-',
+        mov_other: '-',
+        imm_agri: '-',
+        imm_nonagri: '-',
+        imm_building: '-',
+        imm_house: '-',
+        imm_other: '-'
+      });
+
+      const DEFAULT_DATA = {
+        year: '2026',
+        name: '',
+        mobile: '',
+        udise: '',
+        school: '',
+        block: '',
+        district: '',
+        pan: '',
+        pran: '',
+        designation: '',
+        group: 'C',
+        dob: '',
+        relativeName: '',
+        relation: 'son of',
+        gender: 'M',
+        cadre: '',
+        service: '',
+        department: 'EDUCATION DEPARTMENT, GOVT. OF BIHAR',
+        place: '',
+        date: '31-12-2026',
+        homeDistrict: '',
+        loan_bank_name: '-',
+        loan_bank_amt: '-',
+        fy: '2025-2026',
+        ay: '2026-2027',
+        it_amt: 'RS 0/-',
+        other_tax: '-',
+        persons: {
+          self: emptyPerson('RS 0/-'),
+          spouse: emptyPerson('-'),
+          dep1: emptyPerson('-'),
+          dep2: emptyPerson('-'),
+          dep3: emptyPerson('-')
+        }
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return Object.assign({}, DEFAULT_DATA, parsed, {
+              persons: Object.assign({}, DEFAULT_DATA.persons, parsed.persons || {})
+            });
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function valOrDash(v) {
+        return (v && String(v).trim() !== '') ? String(v).trim() : '-';
+      }
+
+      function calcAge(dobStr) {
+        if (!dobStr) return '-';
+        const parts = dobStr.replace(/-/g, '/').split('/');
+        if (parts.length !== 3) return '-';
+        const d = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const y = parseInt(parts[2], 10);
+        if (isNaN(d) || isNaN(m) || isNaN(y) || y < 1940) return '-';
+        const today = new Date();
+        let age = today.getFullYear() - y;
+        if (today.getMonth() < m || (today.getMonth() === m && today.getDate() < d)) age--;
+        return age > 0 ? String(age) : '-';
+      }
+
+      function renderPreview() {
+        document.querySelectorAll('[data-out]').forEach(el => {
+          const key = el.getAttribute('data-out');
+          if (key === 'workingAs') {
+            const parts = [state.designation, state.school, state.block, state.district].filter(Boolean);
+            el.textContent = parts.length ? parts.join(', ') : '-';
+          } else if (key === 'age') {
+            el.textContent = calcAge(state.dob);
+          } else if (key === 'spouseHeader') {
+            el.textContent = state.persons.spouse?.name || 'Name(s)';
+          } else if (key === 'dep1Header') {
+            el.textContent = state.persons.dep1?.name || 'Name';
+          } else if (key === 'dep2Header') {
+            el.textContent = state.persons.dep2?.name || 'Name';
+          } else if (key === 'dep3Header') {
+            el.textContent = state.persons.dep3?.name || 'Etc. Name';
+          } else {
+            el.textContent = valOrDash(state[key]);
+          }
+        });
+
+        document.querySelectorAll('[data-cell]').forEach(el => {
+          const [person, field] = el.getAttribute('data-cell').split('.');
+          const val = state.persons[person]?.[field];
+          el.textContent = valOrDash(val);
+        });
+      }
+
+      function syncFormInputs() {
+        document.querySelectorAll('[data-bind]').forEach(input => {
+          const key = input.getAttribute('data-bind');
+          if (state[key] !== undefined) {
+            input.value = state[key];
+          }
+        });
+        syncActivePersonInputs();
+      }
+
+      function syncActivePersonInputs() {
+        const labels = { self: 'Self', spouse: 'Spouse', dep1: 'Dependant-1', dep2: 'Dependant-2', dep3: 'Dependant-3' };
+        document.getElementById('activePersonLabel').textContent = labels[activeTab];
+        document.getElementById('activePersonLabel2').textContent = labels[activeTab];
+
+        const nameRow = document.getElementById('personNameRow');
+        if (activeTab === 'self') {
+          nameRow.classList.add('hidden');
+        } else {
+          nameRow.classList.remove('hidden');
+          document.getElementById('personNameLabel').textContent = labels[activeTab] + ' Name';
+          document.getElementById('personNameInput').value = state.persons[activeTab]?.name || '';
+        }
+
+        document.querySelectorAll('[data-asset]').forEach(input => {
+          const field = input.getAttribute('data-asset');
+          input.value = state.persons[activeTab]?.[field] || '';
+        });
+      }
+
+      // Bind general form inputs
+      document.querySelectorAll('[data-bind]').forEach(input => {
+        input.addEventListener('input', () => {
+          const key = input.getAttribute('data-bind');
+          state[key] = input.value;
+          if (key === 'udise' && input.value.trim().length === 11) {
+            lookupUdise(input.value.trim());
+          }
+          if (key === 'school' || key === 'block' || key === 'district') {
+            saveCustomUdise();
+          }
+          saveState();
+          renderPreview();
+        });
+      });
+
+      // Bind person tabs
+      document.querySelectorAll('.person-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.person-tab').forEach(b => {
+            b.className = b.getAttribute('data-tab') === activeTab
+              ? 'person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white'
+              : 'person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200';
+          });
+          syncActivePersonInputs();
+        });
+      });
+
+      // Bind person name input
+      document.getElementById('personNameInput').addEventListener('input', e => {
+        state.persons[activeTab].name = e.target.value;
+        saveState();
+        renderPreview();
+      });
+
+      // Bind asset inputs
+      document.querySelectorAll('[data-asset]').forEach(input => {
+        input.addEventListener('input', () => {
+          const field = input.getAttribute('data-asset');
+          state.persons[activeTab][field] = input.value;
+          saveState();
+          renderPreview();
+        });
+      });
+
+      // UDISE Auto-sync
+      function getCustomUdiseDB() {
+        try { return JSON.parse(localStorage.getItem(UDISE_DB_KEY) || '{}'); } catch { return {}; }
+      }
+
+      function saveCustomUdise() {
+        const code = (state.udise || '').trim();
+        if (code.length === 11 && state.school) {
+          const db = getCustomUdiseDB();
+          db[code] = { school: state.school, block: state.block, district: state.district };
+          try { localStorage.setItem(UDISE_DB_KEY, JSON.stringify(db)); } catch {}
+        }
+      }
+
+      function lookupUdise(code) {
+        const db = Object.assign({}, BUILTIN_SCHOOLS, getCustomUdiseDB());
+        if (db[code]) {
+          state.school = db[code].school;
+          state.block = db[code].block;
+          state.district = db[code].district;
+          document.getElementById('schoolInput').value = state.school;
+          document.getElementById('blockInput').value = state.block;
+          document.getElementById('districtInput').value = state.district;
+          showToast('School details synced from UDISE!');
+        }
+      }
+
+      document.getElementById('btnSearchUdiseWeb').addEventListener('click', () => {
+        window.open('https://kys.udiseplus.gov.in/', '_blank', 'noopener,noreferrer');
+      });
+
+      // Teacher Presets
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-preset');
+          state.department = 'EDUCATION DEPARTMENT, GOVT. OF BIHAR';
+          state.group = 'C';
+          if (type === 'bpsc') {
+            state.service = 'Bihar State School Teachers';
+            state.cadre = 'Bihar State School Teachers Cadre';
+            if (!state.designation) state.designation = 'School Teacher';
+          } else if (type === 'exclusive') {
+            state.service = 'Bihar School Exclusive Teachers';
+            state.cadre = 'Bihar School Exclusive Teacher Cadre';
+            if (!state.designation) state.designation = 'Exclusive Teacher (Vishisht Shikshak)';
+          } else if (type === 'head') {
+            state.service = 'Bihar Elementary School Head Teacher';
+            state.cadre = 'Bihar Elementary School Head Teacher Cadre';
+            if (!state.designation) state.designation = 'Head Teacher';
+          }
+          syncFormInputs();
+          saveState();
+          renderPreview();
+          showToast('Teacher preset applied!');
+        });
+      });
+
+      // Fill empty with "-"
+      function fillEmptyWithDash() {
+        ['self', 'spouse', 'dep1', 'dep2', 'dep3'].forEach(p => {
+          Object.keys(state.persons[p]).forEach(k => {
+            if (k !== 'name' && (!state.persons[p][k] || state.persons[p][k].trim() === '')) {
+              state.persons[p][k] = '-';
+            }
+          });
+        });
+        ['loan_bank_name', 'loan_bank_amt', 'other_tax'].forEach(k => {
+          if (!state[k] || state[k].trim() === '') state[k] = '-';
+        });
+        syncFormInputs();
+        saveState();
+        renderPreview();
+        showToast('All empty cells filled with "-"');
+      }
+
+      document.getElementById('btnFillDash').addEventListener('click', fillEmptyWithDash);
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveState();
+        syncFormInputs();
+        renderPreview();
+        showToast('Form reset successfully');
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        fillEmptyWithDash();
+        window.print();
+      });
+
+      // Init
+      syncFormInputs();
+      renderPreview();
+
+      // One-time WhatsApp Channel Popup Logic
+      const WA_KEY = 'deo_office_wa_joined_v1';
+      const waModal = document.getElementById('waModal');
+      const waJoinBtn = document.getElementById('waJoinBtn');
+      try {
+        if (!localStorage.getItem(WA_KEY)) {
+          waModal.classList.remove('hidden');
+          waModal.classList.add('flex');
+        }
+      } catch (e) {
+        waModal.classList.remove('hidden');
+        waModal.classList.add('flex');
+      }
+      if (waJoinBtn) {
+        waJoinBtn.addEventListener('click', () => {
+          try { localStorage.setItem(WA_KEY, '1'); } catch (e) {}
+          waModal.classList.add('hidden');
+          waModal.classList.remove('flex');
+          showToast('धन्यवाद! अब आप फ़ॉर्म भर सकते हैं।');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+```
