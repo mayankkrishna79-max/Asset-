@@ -143,30 +143,35 @@
     </div>
   </header>
 
-  <!-- Main Form Container (Mobile Friendly, Above Preview) -->
+  <!-- Main Form Container -->
   <main class="no-print max-w-5xl w-full mx-auto px-3 py-5 space-y-5">
 
     <!-- Quick Info Bar -->
-    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <div>
-        <strong>शिक्षक निर्देश:</strong> नीचे फ़ॉर्म भरें, सभी विवरण अपने आप A4 प्रिंट प्रीव्यू में अपडेट हो जाएंगे। खाली बॉक्स में अपने आप <strong>"-"</strong> बीच में आ जाएगा।
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 space-y-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <strong>शिक्षक निर्देश:</strong> नीचे अपना विवरण भरें — सभी जानकारी अपने आप नीचे 3-पेज के A4 फ़ॉर्म में भर जाएगी। खाली बॉक्स में प्रिंट के समय अपने आप <strong>"-"</strong> आ जाएगा।
+        </div>
+        <div class="flex flex-wrap gap-1.5 shrink-0">
+          <button type="button" data-preset="bpsc" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">BPSC Teacher</button>
+          <button type="button" data-preset="exclusive" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">Vishisht Shikshak</button>
+          <button type="button" data-preset="head" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">Head Teacher</button>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" data-preset="bpsc" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">BPSC Teacher</button>
-        <button type="button" data-preset="exclusive" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">Vishisht Shikshak</button>
-        <button type="button" data-preset="head" class="preset-btn px-2.5 py-1 rounded-md bg-white border border-blue-300 text-blue-700 font-medium hover:bg-blue-100">Head Teacher</button>
+      <div class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+        <strong>प्रिंट टिप:</strong> अगर आप WhatsApp के अंदर यह पेज देख रहे हैं और Print / Save PDF काम न करे, तो ऊपर दाहिनी ओर <strong>⋮ (Three Dots) → Open in Chrome</strong> पर क्लिक करके प्रिंट करें।
       </div>
     </div>
 
     <!-- Section 1: User & Registration Data -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
       <div class="border-b border-slate-100 pb-2">
-        <h2 class="text-sm sm:text-base font-bold text-slate-900">1. User &amp; Registration Data</h2>
+        <h2 class="text-sm sm:text-base font-bold text-slate-900">1. शिक्षक एवं विद्यालय का विवरण (User &amp; School Data)</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">1. User Name (Full Name) *</label>
-          <input type="text" data-bind="name" placeholder="e.g. SATYAM" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none uppercase" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">1. User Name (पूरा नाम) *</label>
+          <input type="text" data-bind="name" placeholder="e.g. SATYA PRAKASH" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none uppercase" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">2. Mobile No. (e-Shikshakosh)</label>
@@ -180,15 +185,15 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">4. School Name</label>
-          <input type="text" id="schoolInput" data-bind="school" placeholder="e.g. NPS MANIKAULI KOTHI" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">4. School Name (विद्यालय का नाम)</label>
+          <input type="text" id="schoolInput" data-bind="school" placeholder="e.g. MS DIHLAHI" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">5. Block</label>
-          <input type="text" id="blockInput" data-bind="block" placeholder="e.g. Singhwara" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">5. Block (प्रखंड)</label>
+          <input type="text" id="blockInput" data-bind="block" placeholder="e.g. Hanumannagar" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">6. District</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">6. District (पदस्थापन जिला)</label>
           <input type="text" id="districtInput" data-bind="district" placeholder="e.g. Darbhanga" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
@@ -201,7 +206,7 @@
     <!-- Section 2: General Form Details -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
       <div class="border-b border-slate-100 pb-2">
-        <h2 class="text-sm sm:text-base font-bold text-slate-900">2. Form Details Data (General)</h2>
+        <h2 class="text-sm sm:text-base font-bold text-slate-900">2. सामान्य एवं सेवा विवरण (General Form Details)</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         <div>
@@ -210,10 +215,11 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">1. PRAN / GPF No. *</label>
-          <input type="text" data-bind="pran" placeholder="PRAN or GPF Number" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <input type="text" data-bind="pran" placeholder="PRAN या GPF संख्या" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <p class="text-[10px] text-slate-500 mt-0.5">नए शिक्षक अपना 12-अंक का PRAN नंबर लिखें।</p>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">2. Designation *</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">2. Designation (पदनाम) *</label>
           <input type="text" data-bind="designation" placeholder="e.g. School Teacher (1-5)" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
@@ -227,10 +233,11 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">4. Date of Birth (DD/MM/YYYY) *</label>
-          <input type="text" data-bind="dob" placeholder="DD/MM/YYYY" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <input type="text" id="dobInput" data-bind="dob" maxlength="10" placeholder="DD/MM/YYYY" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <p class="text-[10px] text-slate-500 mt-0.5">आयु (Age) अपने आप गणना हो जाएगी।</p>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">5. Relative Name (Father/Husband) *</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">5. Relative Name (पिता/पति का नाम) *</label>
           <input type="text" data-bind="relativeName" placeholder="Father / Husband Name" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
@@ -249,11 +256,11 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">8. Cadre *</label>
-          <input type="text" data-bind="cadre" placeholder="e.g. Bihar State School Teachers Cadre" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">8. Cadre (संवर्ग) *</label>
+          <input type="text" data-bind="cadre" placeholder="ऊपर Preset बटन से भी भरें" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">9. Service Name</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">9. Service Name (सेवा का नाम)</label>
           <input type="text" data-bind="service" placeholder="e.g. Bihar State School Teachers" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
@@ -261,15 +268,21 @@
           <input type="text" data-bind="department" value="EDUCATION DEPARTMENT, GOVT. OF BIHAR" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">11. Place</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-slate-700">11. Place (स्थान)</label>
+            <button type="button" id="btnCopyDistrictPlace" class="text-[10px] font-semibold text-blue-600 hover:underline">Same as District</button>
+          </div>
           <input type="text" data-bind="place" placeholder="e.g. Darbhanga" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">12. Date *</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">12. Date (दिनांक) *</label>
           <input type="text" data-bind="date" value="31-12-2026" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">13. Home District *</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-slate-700">13. Home District (गृह जिला) *</label>
+            <button type="button" id="btnCopyDistrictHome" class="text-[10px] font-semibold text-blue-600 hover:underline">Same as District</button>
+          </div>
           <input type="text" data-bind="homeDistrict" placeholder="e.g. Darbhanga" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
       </div>
@@ -278,7 +291,10 @@
     <!-- Section 3: Assets & Liabilities Tabs -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
       <div class="border-b border-slate-100 pb-2 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm sm:text-base font-bold text-slate-900">3. Form Details Data (Assets &amp; Liabilities)</h2>
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">3. चल / अचल संपत्ति एवं दायित्व (Assets &amp; Liabilities)</h2>
+          <p class="text-[11px] text-slate-500">जिस कॉलम में कुछ नहीं है उसे खाली छोड़ दें, प्रिंट में अपने आप "-" आ जाएगा।</p>
+        </div>
         <div class="flex flex-wrap gap-1">
           <button type="button" data-tab="self" class="person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white">Self</button>
           <button type="button" data-tab="spouse" class="person-tab px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Spouse</button>
@@ -296,77 +312,77 @@
 
       <!-- A. Movable Assets -->
       <div class="space-y-3">
-        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">A. Details of Movable Assets (<span id="activePersonLabel">Self</span>)</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">A. चल संपत्ति — Movable Assets (<span id="activePersonLabel">Self</span>)</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">(i) Cash in hand</label>
-            <input type="text" data-asset="mov_cash" placeholder="RS 0/-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-700 mb-1">(i) Cash in hand (नकद राशि)</label>
+            <input type="text" data-asset="mov_cash" placeholder="RS 0/-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">(ii) Deposits in Banks / NBFCs</label>
-            <input type="text" data-asset="mov_bank" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-700 mb-1">(ii) Deposits in Banks / NBFCs (बैंक जमा)</label>
+            <input type="text" data-asset="mov_bank" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">(iii) Bonds, Debentures &amp; Shares</label>
-            <input type="text" data-asset="mov_bonds" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" data-asset="mov_bonds" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">(iv) NSS, Postal Savings, LIC Policies</label>
-            <input type="text" data-asset="mov_other_fin" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" data-asset="mov_other_fin" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">(v) Motor Vehicles (make, etc.)</label>
-            <input type="text" data-asset="mov_vehicle" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-700 mb-1">(v) Motor Vehicles (बाइक/कार विवरण)</label>
+            <input type="text" data-asset="mov_vehicle" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">(vi) Jewellery (weight &amp; value)</label>
-            <input type="text" data-asset="mov_jewellery" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-700 mb-1">(vi) Jewellery (वज़न एवं मूल्य)</label>
+            <input type="text" data-asset="mov_jewellery" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-medium text-slate-700 mb-1">(vii) Other assets (claims / interests)</label>
-            <input type="text" data-asset="mov_other" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" data-asset="mov_other" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
       </div>
 
       <!-- B. Immovable Assets -->
       <div class="space-y-3 pt-2 border-t border-slate-100">
-        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">B. Details of Immovable Assets (<span id="activePersonLabel2">Self</span>)</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">B. अचल संपत्ति — Immovable Assets (<span id="activePersonLabel2">Self</span>)</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">(i) Agricultural Land</label>
-            <input type="text" data-asset="imm_agri" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-700 mb-1">(i) Agricultural Land (खेती योग्य भूमि)</label>
+            <input type="text" data-asset="imm_agri" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">(ii) Non-Agricultural Land</label>
-            <input type="text" data-asset="imm_nonagri" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-700 mb-1">(ii) Non-Agricultural Land (गैर-कृषि भूमि)</label>
+            <input type="text" data-asset="imm_nonagri" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">(iii) Buildings (Commercial/Residential)</label>
-            <input type="text" data-asset="imm_building" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" data-asset="imm_building" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">(iv) Houses / Apartments</label>
-            <input type="text" data-asset="imm_house" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-700 mb-1">(iv) Houses / Apartments (मकान/फ्लैट)</label>
+            <input type="text" data-asset="imm_house" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-medium text-slate-700 mb-1">(v) Others (interest in property)</label>
-            <input type="text" data-asset="imm_other" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" data-asset="imm_other" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
       </div>
 
       <!-- Liabilities & Taxes -->
       <div class="space-y-3 pt-2 border-t border-slate-100">
-        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">Liabilities &amp; Income Tax Details</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wide text-blue-700">Liabilities &amp; Income Tax Details (ऋण एवं आयकर)</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Bank Loans (Name/Addr)</label>
-            <input type="text" data-bind="loan_bank_name" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" data-bind="loan_bank_name" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Bank Loans (Amount)</label>
-            <input type="text" data-bind="loan_bank_amt" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" data-bind="loan_bank_amt" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Financial Year (ITR)</label>
@@ -381,8 +397,8 @@
             <input type="text" data-bind="it_amt" value="RS 0/-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Wealth Tax / Sales / Property Tax</label>
-            <input type="text" data-bind="other_tax" placeholder="-" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-700 mb-1">Wealth / Sales / Property Tax</label>
+            <input type="text" data-bind="other_tax" placeholder="-" class="clear-dash w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
       </div>
@@ -861,7 +877,7 @@
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.remove('hidden');
-        setTimeout(() => el.classList.add('hidden'), 2400);
+        setTimeout(() => el.classList.add('hidden'), 2600);
       }
 
       function valOrDash(v) {
@@ -870,12 +886,13 @@
 
       function calcAge(dobStr) {
         if (!dobStr) return '-';
-        const parts = dobStr.replace(/-/g, '/').split('/');
+        const clean = dobStr.replace(/[-.]/g, '/');
+        const parts = clean.split('/');
         if (parts.length !== 3) return '-';
         const d = parseInt(parts[0], 10);
         const m = parseInt(parts[1], 10) - 1;
         const y = parseInt(parts[2], 10);
-        if (isNaN(d) || isNaN(m) || isNaN(y) || y < 1940) return '-';
+        if (isNaN(d) || isNaN(m) || isNaN(y) || y < 1940 || y > 2015) return '-';
         const today = new Date();
         let age = today.getFullYear() - y;
         if (today.getMonth() < m || (today.getMonth() === m && today.getDate() < d)) age--;
@@ -940,9 +957,9 @@
         });
       }
 
-      // Bind general form inputs
+      // Bind general form inputs (both input & change for mobile <select> reliability)
       document.querySelectorAll('[data-bind]').forEach(input => {
-        input.addEventListener('input', () => {
+        const handler = () => {
           const key = input.getAttribute('data-bind');
           state[key] = input.value;
           if (key === 'udise' && input.value.trim().length === 11) {
@@ -953,6 +970,57 @@
           }
           saveState();
           renderPreview();
+        };
+        input.addEventListener('input', handler);
+        input.addEventListener('change', handler);
+      });
+
+      // Auto-format DOB with slashes (e.g. 15081990 -> 15/08/1990)
+      const dobInput = document.getElementById('dobInput');
+      dobInput.addEventListener('input', (e) => {
+        let v = e.target.value.replace(/[^\d/]/g, '');
+        if (v.length === 2 && !v.includes('/')) v = v + '/';
+        if (v.length === 5 && v.split('/').length === 2) v = v + '/';
+        if (v.length > 10) v = v.slice(0, 10);
+        e.target.value = v;
+        state.dob = v;
+        saveState();
+        renderPreview();
+      });
+
+      // Quick "Same as District" buttons
+      document.getElementById('btnCopyDistrictPlace').addEventListener('click', () => {
+        if (!state.district) return showToast('पहले ऊपर District भरें');
+        state.place = state.district;
+        syncFormInputs();
+        saveState();
+        renderPreview();
+      });
+      document.getElementById('btnCopyDistrictHome').addEventListener('click', () => {
+        if (!state.district) return showToast('पहले ऊपर District भरें');
+        state.homeDistrict = state.district;
+        syncFormInputs();
+        saveState();
+        renderPreview();
+      });
+
+      // Auto-clear "-" on focus so teachers don't have to backspace
+      document.querySelectorAll('.clear-dash').forEach(input => {
+        input.addEventListener('focus', () => {
+          if (input.value.trim() === '-') {
+            input.value = '';
+          }
+        });
+        input.addEventListener('blur', () => {
+          if (input.value.trim() === '') {
+            input.value = '-';
+            const assetKey = input.getAttribute('data-asset');
+            const bindKey = input.getAttribute('data-bind');
+            if (assetKey) state.persons[activeTab][assetKey] = '-';
+            if (bindKey) state[bindKey] = '-';
+            saveState();
+            renderPreview();
+          }
         });
       });
 
@@ -1017,7 +1085,7 @@
         window.open('https://kys.udiseplus.gov.in/', '_blank', 'noopener,noreferrer');
       });
 
-      // Teacher Presets
+      // Teacher Presets (updates designation cleanly on switch)
       document.querySelectorAll('.preset-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const type = btn.getAttribute('data-preset');
@@ -1026,15 +1094,15 @@
           if (type === 'bpsc') {
             state.service = 'Bihar State School Teachers';
             state.cadre = 'Bihar State School Teachers Cadre';
-            if (!state.designation) state.designation = 'School Teacher';
+            state.designation = 'School Teacher';
           } else if (type === 'exclusive') {
             state.service = 'Bihar School Exclusive Teachers';
             state.cadre = 'Bihar School Exclusive Teacher Cadre';
-            if (!state.designation) state.designation = 'Exclusive Teacher (Vishisht Shikshak)';
+            state.designation = 'Exclusive Teacher (Vishisht Shikshak)';
           } else if (type === 'head') {
             state.service = 'Bihar Elementary School Head Teacher';
             state.cadre = 'Bihar Elementary School Head Teacher Cadre';
-            if (!state.designation) state.designation = 'Head Teacher';
+            state.designation = 'Head Teacher';
           }
           syncFormInputs();
           saveState();
@@ -1063,7 +1131,9 @@
 
       document.getElementById('btnFillDash').addEventListener('click', fillEmptyWithDash);
 
+      // Reset with confirmation
       document.getElementById('btnReset').addEventListener('click', () => {
+        if (!confirm('क्या आप सच में सभी भरी हुई जानकारी हटाना (Reset करना) चाहते हैं?')) return;
         state = JSON.parse(JSON.stringify(DEFAULT_DATA));
         saveState();
         syncFormInputs();
@@ -1105,4 +1175,3 @@
   </script>
 </body>
 </html>
-```
